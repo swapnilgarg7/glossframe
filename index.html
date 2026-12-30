@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossframe: AI product videos and UGC ads, by Sorvex AI</title>
+<meta name="description" content="AI product videos and UGC for your ads, reels, TikToks and online listings. Made for Jimmy's Cocktails, WanderBuddy, Morrow Skin and more.">
+<meta name="theme-color" content="#E9EAEC">
+<link rel="canonical" href="https://glossframe.sorvexai.com/">
+<meta property="og:url" content="https://glossframe.sorvexai.com/">
+<meta property="og:title" content="Glossframe: ads that look shot. Nothing was.">
+<meta property="og:description" content="AI product films and UGC ads, by Sorvex AI.">
+<meta property="og:image" content="https://glossframe.sorvexai.com/media/jimmys-cranberry-lime.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;
+  --paper:#fff;
+  --studio:#E9EAEC;   /* photo-studio backdrop grey */
+  --studio-deep:#D5D7DB;
+  --soft:#F3F3F4;
+  --muted:#55575c;
+  --rec:#FF3326;      /* camera record light, used sparingly */
+  --ease:cubic-bezier(.65,0,.35,1);
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body:"Geist", ui-sans-serif, system-ui, sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{padding-inline:var(--gutter);max-width:1440px;margin-inline:auto}
+h2.big{margin:0;font:800 clamp(40px,7vw,104px)/.9 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.01em}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:2px solid var(--ink);cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),background-color .15s,color .15s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:transparent;color:var(--ink)}
+.btn-line{background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.on-dark .btn{border-color:var(--paper)}
+.on-dark .btn-solid{background:var(--paper);color:var(--ink)}
+.on-dark .btn-solid:hover{background:transparent;color:var(--paper)}
+.on-dark .btn-line:hover{background:var(--paper);color:var(--ink)}
+
+/* ---------- Hero: a studio sweep ---------- */
+.top{background:radial-gradient(110% 90% at 72% 18%, #fff 0%, var(--studio) 55%, var(--studio-deep) 100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display);font-variation-settings:"wdth" 80}
+.mark-dot{width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.mark-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec)}
+.mark small{font:500 13px/1 var(--body);color:var(--muted);margin-left:2px}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:520px){.mark small{display:none}}
+
+.hero{display:grid;grid-template-columns:1fr;gap:36px;padding-block:12px 56px}
+.hero h1{margin:0;font:800 clamp(56px,19vw,212px)/.86 var(--display);font-variation-settings:"wdth" 75,"opsz" 96;letter-spacing:-.012em}
+.hero h1 span{display:block}
+.hero-copy p{margin:22px 0 0;max-width:34ch;font-size:clamp(18px,2.1vw,22px);line-height:1.45;color:#1d1e20}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.shot{position:relative;margin:0}
+.shot video{position:relative;z-index:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:clamp(16px,2vw,24px);background:#c9cbcf;box-shadow:0 2px 0 rgb(255 255 255 / .6) inset,0 40px 80px -40px rgb(20 22 28 / .55)}
+.shot figcaption{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}
+.shot figcaption b{font-weight:600}
+.link-btn{background:none;border:0;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (min-width:960px){
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:64px;padding-block:24px 88px;min-height:min(calc(100svh - 80px),920px)}
+  .hero h1{font-size:clamp(88px,9.6vw,184px)}
+}
+
+/* ---------- Clients ---------- */
+.clients{padding-block:clamp(64px,9vw,120px)}
+.clients-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.clients-head p{margin:0;max-width:38ch;color:var(--muted)}
+.brands{margin:clamp(32px,5vw,56px) 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.brand{border-bottom:1px solid rgb(0 0 0 / .15)}
+.brand button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:22px 0}
+.brand button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.brand-name{font:800 clamp(30px,4.4vw,60px)/1 var(--display);font-variation-settings:"wdth" 80;letter-spacing:-.01em;transition:transform .35s var(--ease)}
+.brand-what{grid-column:1;color:var(--muted);font-size:15px}
+.brand-open{grid-row:1 / span 2;grid-column:2;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:10px 16px;border-radius:999px;border:1.5px solid rgb(0 0 0 / .2);transition:background-color .2s,color .2s,border-color .2s}
+.brand button:hover .brand-open,.brand button:focus-visible .brand-open{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.brand button:hover .brand-name{transform:translateX(12px)}}
+.brand.hero-brand .brand-name{font-size:clamp(40px,7vw,104px);font-variation-settings:"wdth" 75}
+.brand.hero-brand .brand-what{font-size:clamp(16px,1.6vw,19px);color:var(--ink);max-width:58ch}
+.brand.hero-brand .brand-what em{font-style:normal;font-weight:600}
+@media (min-width:860px){
+  .brand button{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;padding:26px 0}
+  .brand-what{grid-column:2}
+  .brand-open{grid-row:1;grid-column:3}
+  .brand.hero-brand button{grid-template-columns:1fr auto}
+  .brand.hero-brand .brand-what{grid-column:1}
+  .brand.hero-brand .brand-open{grid-row:1 / span 2;grid-column:2}
+}
+
+/* Floating preview that follows the cursor (desktop only) */
+.peek{position:fixed;left:0;top:0;z-index:30;width:240px;pointer-events:none;opacity:0;transform:translate3d(-9999px,0,0) scale(.92);transition:opacity .2s,scale .2s;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgb(0 0 0 / .45)}
+.peek.on{opacity:1;scale:1}
+.peek video{width:100%;aspect-ratio:var(--ar,1);object-fit:cover;background:#ddd}
+@media not ((hover:hover) and (pointer:fine)){.peek{display:none}}
+
+.also{padding-block:clamp(48px,7vw,80px) clamp(56px,8vw,96px)}
+.also p{margin:0 0 26px;font:700 clamp(22px,2.4vw,30px)/1.15 var(--display);font-variation-settings:"wdth" 90;max-width:30ch}
+.logos{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos-track{display:flex;gap:clamp(36px,5vw,64px);width:max-content;animation:slide 48s linear infinite;align-items:center}
+.logos img{height:clamp(48px,5vw,64px);width:auto;filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
+.logos img.inv{filter:grayscale(1) invert(1) contrast(1.3)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- Reel ---------- */
+.reel{background:var(--ink);color:var(--paper);padding-block:clamp(64px,9vw,120px)}
+.reel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.reel-head p{margin:0;max-width:40ch;opacity:.8}
+.phones{margin-top:clamp(32px,5vw,56px);display:grid;grid-auto-flow:column;grid-auto-columns:64%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.clip{scroll-snap-align:center;margin:0}
+.clip button{position:relative;display:block;width:100%;padding:0;border:0;background:#222;border-radius:18px;overflow:hidden;cursor:pointer}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.sound{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgb(0 0 0 / .6);color:#fff;font:600 13px/1 var(--body);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sound svg{width:16px;height:16px}
+.clip figcaption{margin-top:12px;font-size:15px;line-height:1.35}
+.clip figcaption b{display:block;font:700 19px/1.15 var(--display);font-variation-settings:"wdth" 90}
+.clip figcaption span{opacity:.7}
+@media (min-width:760px){.phones{grid-auto-columns:34%}}
+@media (min-width:1200px){.phones{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;max-width:1440px;margin-inline:auto}}
+
+/* ---------- What we make ---------- */
+.make{padding-block:clamp(64px,9vw,120px)}
+.formats{margin:clamp(32px,5vw,56px) 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.formats li{display:grid;gap:10px;padding:26px 0;border-bottom:1px solid rgb(0 0 0 / .15)}
+.formats h3{margin:0;font:700 clamp(28px,3.6vw,46px)/1 var(--display);font-variation-settings:"wdth" 85;letter-spacing:-.01em}
+.formats p{margin:0;max-width:52ch;color:var(--muted)}
+@media (min-width:860px){.formats li{grid-template-columns:5fr 7fr;align-items:baseline;gap:32px}}
+
+/* ---------- Steps ---------- */
+.steps{background:var(--studio);padding-block:clamp(64px,9vw,120px)}
+.steps ol{margin:clamp(32px,5vw,56px) 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border-radius:18px;padding:24px 22px 26px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 18px/1 var(--display);margin-bottom:18px}
+.steps h3{margin:0 0 8px;font:700 24px/1.1 var(--display);font-variation-settings:"wdth" 90}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+@media (min-width:860px){.steps ol{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- Brief builder ---------- */
+.brief{background:var(--ink);color:var(--paper);padding-block:clamp(64px,9vw,120px)}
+.brief-grid{display:grid;gap:40px}
+.brief-intro p{margin:20px 0 0;max-width:40ch;font-size:clamp(18px,1.8vw,21px);opacity:.85}
+.direct{margin-top:28px;display:grid;gap:10px;font-size:16px}
+.direct a{font-weight:600;text-underline-offset:4px}
+form{display:grid;gap:26px;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,36px)}
+fieldset{margin:0;padding:0;border:0}
+legend{font:700 20px/1.2 var(--display);font-variation-settings:"wdth" 90;margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgb(0 0 0 / .25);font-size:15px;font-weight:500;transition:background-color .15s,border-color .15s,color .15s}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips input:focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
+.field{display:grid;gap:8px}
+.field label{font:700 20px/1.2 var(--display);font-variation-settings:"wdth" 90}
+.field input,.field textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:1.5px solid rgb(0 0 0 / .25);font:400 16px/1.4 var(--body);background:var(--paper)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgb(0 0 0 / .12)}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form-note{margin:0;font-size:14px;color:var(--muted)}
+@media (min-width:960px){.brief-grid{grid-template-columns:5fr 7fr;gap:64px;align-items:start}.brief-intro{position:sticky;top:32px}}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding-block:0 36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:end;border-top:1px solid rgb(255 255 255 / .18);padding-top:48px}
+.foot-name{font:800 clamp(64px,17vw,240px)/.8 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.012em;margin:0}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+.foot nav a{text-underline-offset:4px;opacity:.85}
+.foot small{display:block;margin-top:28px;opacity:.6;font-size:14px;width:100%}
+
+/* ---------- Portfolio viewer ---------- */
+dialog.viewer{width:min(1100px,100vw);max-width:100vw;max-height:100svh;margin:auto;padding:0;border:0;background:transparent;color:var(--paper)}
+dialog.viewer::backdrop{background:rgb(8 9 11 / .88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.viewer-inner{display:grid;gap:24px;padding:clamp(16px,3vw,32px);max-height:100svh;overflow:auto}
+.viewer-top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.viewer-top h3{margin:0;font:800 clamp(32px,5vw,64px)/.95 var(--display);font-variation-settings:"wdth" 78}
+.viewer-top p{margin:10px 0 0;max-width:56ch;opacity:.8;font-size:16px}
+.close{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgb(255 255 255 / .35);background:none;cursor:pointer;display:grid;place-items:center}
+.close:hover{background:var(--paper);color:var(--ink)}
+.close svg{width:20px;height:20px}
+.viewer-body{display:grid;gap:18px;justify-items:center}
+.viewer-body video{width:100%;max-width:min(560px,calc(100svh - 380px));border-radius:18px;background:#1a1b1e;object-fit:cover}
+.viewer-body video.square{aspect-ratio:1}
+.viewer-body video.tall{aspect-ratio:9/16;max-width:min(380px,calc((100svh - 260px) * .5625))}
+.thumbs{display:flex;gap:10px;max-width:100%;overflow-x:auto;justify-content:safe center;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255 / .3) transparent}
+.thumbs button{flex:none;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none;width:clamp(56px,14vw,88px);opacity:.6;transition:opacity .2s,border-color .2s}
+.thumbs button[aria-current="true"]{opacity:1;border-color:var(--paper)}
+.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+.thumb-label{font-size:15px;opacity:.85;margin:0}
+
+/* Sticky mobile CTA */
+.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;transform:translateY(140%);transition:transform .35s var(--ease)}
+.dock.show{transform:none}
+.dock .btn{flex:1;justify-content:center;min-height:50px;box-shadow:0 10px 30px -10px rgb(0 0 0 / .5)}
+.dock .btn-line{background:var(--paper)}
+@media (min-width:960px){.dock{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+  <header class="wrap nav">
+    <a class="mark" href="#top" aria-label="Glossframe home"><span class="mark-dot" aria-hidden="true"></span>Glossframe <small>by Sorvex AI</small></a>
+    <a class="btn btn-solid" href="#brief">Start a project</a>
+  </header>
+
+  <main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span>Ads that</span><span>look shot.</span><span>Nothing was.</span></h1>
+      <p>AI product videos and UGC for your ads, reels, TikToks and online listings. Send us your product photos and get back videos that stop the scroll.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#brief">Start a project</a>
+        <a class="btn btn-line" href="#work">See the work</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <video id="heroVideo" muted loop playsinline autoplay preload="auto" poster="media/jimmys-cranberry-lime.jpg" aria-label="Jimmy's Cocktails cranberry and lime ad">
+        <source src="media/jimmys-cranberry-lime.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <span>Ad made for <b>Jimmy's Cocktails</b> by Glossframe</span>
+        <button class="link-btn" type="button" data-open="jimmys">See the full campaign</button>
+      </figcaption>
+    </figure>
+  </section>
+  </main>
+</div>
+
+<section class="clients" id="work" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="clients-head">
+      <h2 class="big" id="clients-title">Brands we've made ads for</h2>
+      <p>Open any brand to watch what we made for them.</p>
+    </div>
+    <ul class="brands" id="brands"></ul>
+  </div>
+</section>
+
+<section class="reel" id="reel" aria-labelledby="reel-title">
+  <div class="wrap reel-head">
+    <h2 class="big" id="reel-title">More from the reel</h2>
+    <p>Creators who don't exist, products that were never filmed. Tap any video for sound.</p>
+  </div>
+  <div class="phones" id="phones"></div>
+</section>
+
+<section class="make wrap" aria-labelledby="make-title">
+  <h2 class="big" id="make-title">What we make</h2>
+  <ul class="formats">
+    <li><h3>UGC creator ads</h3><p>A believable person unboxing, using and talking about your product, in any language, age or setting. Hooks, captions and voiceover included.</p></li>
+    <li><h3>Product films</h3><p>Studio-grade bottle shots, pours, splashes and packshots, built from your product photos. No studio, no props, no reshoot fees.</p></li>
+    <li><h3>AI ambassadors</h3><p>One consistent face for your brand that can post every day, change outfits and talk to camera.</p></li>
+  </ul>
+</section>
+
+<section class="steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <h2 class="big" id="steps-title">How it works</h2>
+    <ol>
+      <li><h3>Send your product</h3><p>A few photos and the link where it sells. That's enough to start.</p></li>
+      <li><h3>Approve the storyboard</h3><p>We write every shot out first, so you sign off on the idea before anything is made.</p></li>
+      <li><h3>Review the first cut</h3><p>You get a real cut, not a sketch. Tell us what to change and we change it.</p></li>
+      <li><h3>Get every size</h3><p>Finals in every ratio your channels need, ready to upload.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="also" aria-label="Sorvex AI clients">
+  <div class="wrap"><p>Sorvex AI, the studio behind Glossframe, also builds AI products for teams at</p></div>
+  <div class="logos"><div class="logos-track" id="logos"></div></div>
+</section>
+
+<section class="brief on-dark" id="brief" aria-labelledby="brief-title">
+  <div class="wrap brief-grid">
+    <div class="brief-intro">
+      <h2 class="big" id="brief-title">Tell us about your product</h2>
+      <p>Pick what fits and we'll reply with ideas and a quote.</p>
+      <div class="direct">
+        <a href="mailto:swapnil@sorvexai.com">swapnil@sorvexai.com</a>
+        <a href="https://cal.com/swapnil-sorvex/glossframe" target="_blank" rel="noopener">Book a 30-minute call</a>
+        <!-- Add WhatsApp once the number is confirmed:
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">Message on WhatsApp</a> -->
+      </div>
+    </div>
+
+    <form id="briefForm" novalidate>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="need" value="UGC creator ads"><span>UGC creator ads</span></label>
+          <label><input type="checkbox" name="need" value="Product films"><span>Product films</span></label>
+          <label><input type="checkbox" name="need" value="An AI ambassador"><span>An AI ambassador</span></label>
+          <label><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How many videos?</legend>
+        <div class="chips">
+          <label><input type="radio" name="count" value="1 to 3"><span>1 to 3</span></label>
+          <label><input type="radio" name="count" value="4 to 10"><span>4 to 10</span></label>
+          <label><input type="radio" name="count" value="More than 10"><span>More than 10</span></label>
+          <label><input type="radio" name="count" value="Every month"><span>Every month</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Where will they run?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="where" value="Paid ads"><span>Paid ads</span></label>
+          <label><input type="checkbox" name="where" value="Reels and TikToks"><span>Reels and TikToks</span></label>
+          <label><input type="checkbox" name="where" value="Online listings"><span>Online listings</span></label>
+          <label><input type="checkbox" name="where" value="YouTube"><span>YouTube</span></label>
+          <label><input type="checkbox" name="where" value="Website"><span>Website</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="product">Your product or brand link</label>
+        <input id="product" name="product" type="text" placeholder="yourbrand.com or a listing link" autocomplete="url">
+      </div>
+      <div class="field">
+        <label for="notes">Anything else?</label>
+        <textarea id="notes" name="notes" placeholder="Launch date, a reference ad you love, budget range"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-solid" type="submit">Email this brief</button>
+        <a class="btn btn-line" href="https://cal.com/swapnil-sorvex/glossframe" target="_blank" rel="noopener">Book a call instead</a>
+      </div>
+      <p class="form-note">Opens your email app with the brief filled in, addressed to swapnil@sorvexai.com.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="foot-name">Glossframe</p>
+      <nav aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#brief">Start a project</a>
+        <a href="mailto:swapnil@sorvexai.com">Email</a>
+        <a href="https://www.linkedin.com/company/sorvexai/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://sorvexai.com" target="_blank" rel="noopener">Sorvex AI</a>
+      </nav>
+      <small>Glossframe is the AI video studio of Sorvex AI. © <span id="yr">2026</span> Sorvex AI.</small>
+    </div>
+  </div>
+</footer>
+
+<div class="peek" id="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-inner">
+    <div class="viewer-top">
+      <div><h3 id="viewerTitle"></h3><p id="viewerText"></p></div>
+      <button class="close" type="button" id="viewerClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-body">
+      <video id="viewerVideo" playsinline loop controls></video>
+      <p class="thumb-label" id="thumbLabel"></p>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Choose a film"></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="dock" id="dock">
+  <a class="btn btn-solid" href="#brief">Start a project</a>
+  <a class="btn btn-line" href="https://cal.com/swapnil-sorvex/glossframe" target="_blank" rel="noopener">Book a call</a>
+</div>
+
+<script>
+/* Portfolio. Each brand opens in the viewer; Jimmy's has the full flavour run. */
+const BRANDS = {
+  jimmys: {
+    name: "Jimmy's Cocktails",
+    what: "One of India's best-known cocktail mixer brands.",
+    short: "Cocktail mixers. Ads for their online listings.",
+    text: "Ten-second, silent, square films for their online listings. One per flavour, each in its own colour world, all eleven made without a shoot.",
+    shape: "square",
+    films: [
+      { id: "jimmys-cranberry-lime", label: "Cranberry & lime" },
+      { id: "jimmys-green-apple",    label: "Green apple" },
+      { id: "jimmys-orange",         label: "Orange" },
+      { id: "jimmys-apple-cinnamon", label: "Apple cinnamon" },
+      { id: "jimmys-pink-guava",     label: "Pink guava" },
+      { id: "jimmys-lime-lemon",     label: "Lime & lemon" },
+      { id: "jimmys-mango-passionfruit", label: "Mango passionfruit" },
+      { id: "jimmys-peach",          label: "Peach" },
+      { id: "jimmys-pineapple-coconut", label: "Pineapple coconut" },
+      { id: "jimmys-vanilla",        label: "Vanilla" },
+      { id: "jimmys-jamun-mint",     label: "Jamun mint" },
+    ],
+  },
+  wanderbuddy: { name: "WanderBuddy", short: "Travel app. UGC ads.", text: "UGC ad for the WanderBuddy travel app, with captions and in-app screens.", shape: "tall", films: [{ id: "wanderbuddy", label: "UGC ad" }] },
+  morrow:      { name: "Morrow Skin", short: "Skincare. Product film.", text: "Product film for Morrow Skin's barrier repair cream.", shape: "tall", films: [{ id: "morrow", label: "Product film" }] },
+  delton:      { name: "Delton", short: "Skincare. UGC ad.", text: "Talking-head UGC ad for Delton skincare.", shape: "tall", films: [{ id: "skincare-ugc", label: "UGC ad" }] },
+  smokestack:  { name: "Smokestack Burgers", short: "Restaurant. Food ad.", text: "Food ad for Smokestack Burgers.", shape: "tall", films: [{ id: "burger", label: "Food ad" }] },
+};
+const CLIPS = [
+  { id: "morrow",       title: "Morrow Skin",        sub: "Skincare product film" },
+  { id: "skincare-ugc", title: "Delton",             sub: "UGC ad for skincare" },
+  { id: "wanderbuddy",  title: "WanderBuddy",        sub: "UGC ad for a travel app" },
+  { id: "burger",       title: "Smokestack Burgers", sub: "Food ad" },
+  { id: "nayra",        title: "Nayra",              sub: "Our AI creator" },
+];
+const LOGOS = [
+  ["turing", true], ["lovable"], ["hyperlink"], ["g2i"], ["kraya", true], ["cliniq"],
+  ["stonearts"], ["trango"], ["synergy"], ["blocktunix"], ["monarkit"], ["meeza"], ["techseven"], ["origin"],
+];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const hero = document.getElementById("heroVideo");
+if (reduceMotion) { hero.removeAttribute("autoplay"); hero.pause(); hero.controls = true; }
+
+/* Brand list */
+const brandsEl = document.getElementById("brands");
+Object.entries(BRANDS).forEach(([key, b], i) => {
+  const count = b.films.length > 1 ? `${b.films.length} films` : "Watch";
+  brandsEl.insertAdjacentHTML("beforeend",
+    `<li class="brand${i === 0 ? " hero-brand" : ""}"><button type="button" data-open="${key}" data-peek="${b.films[0].id}" data-shape="${b.shape}">
+      <span class="brand-name">${b.name}</span>
+      <span class="brand-what">${i === 0 ? b.what : b.short}</span>
+      <span class="brand-open">${count}</span>
+    </button></li>`);
+});
+
+/* Cursor preview on desktop */
+const peek = document.getElementById("peek");
+const peekVid = peek.querySelector("video");
+if (finePointer && !reduceMotion) {
+  let raf = 0, x = 0, y = 0;
+  const place = () => { raf = 0; peek.style.transform = `translate3d(${x + 24}px, ${y - peek.offsetHeight / 2}px, 0)`; };
+  brandsEl.addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(place); });
+  brandsEl.addEventListener("mouseover", e => {
+    const btn = e.target.closest("button[data-peek]");
+    if (!btn) return;
+    const id = btn.dataset.peek;
+    peek.style.setProperty("--ar", btn.dataset.shape === "square" ? "1" : "9/16");
+    peek.style.width = btn.dataset.shape === "square" ? "260px" : "200px";
+    if (peekVid.dataset.id !== id) { peekVid.dataset.id = id; peekVid.poster = `media/${id}.jpg`; peekVid.src = `media/${id}.mp4`; }
+    peekVid.play().catch(() => {});
+    peek.classList.add("on");
+  });
+  brandsEl.addEventListener("mouseleave", () => { peek.classList.remove("on"); peekVid.pause(); });
+}
+
+/* Viewer */
+const viewer = document.getElementById("viewer");
+const vVideo = document.getElementById("viewerVideo");
+const thumbs = document.getElementById("thumbs");
+const thumbLabel = document.getElementById("thumbLabel");
+let activeBrand = null;
+function showFilm(i) {
+  const f = activeBrand.films[i];
+  vVideo.poster = `media/${f.id}.jpg`;
+  vVideo.src = `media/${f.id}.mp4`;
+  vVideo.play().catch(() => {});
+  thumbLabel.textContent = activeBrand.films.length > 1 ? f.label : "";
+  [...thumbs.children].forEach((t, j) => t.setAttribute("aria-current", j === i ? "true" : "false"));
+}
+function openBrand(key) {
+  activeBrand = BRANDS[key];
+  document.getElementById("viewerTitle").textContent = activeBrand.name;
+  document.getElementById("viewerText").textContent = activeBrand.text;
+  vVideo.className = activeBrand.shape;
+  vVideo.muted = activeBrand.shape === "square"; // Jimmy's films are silent by design
+  thumbs.innerHTML = activeBrand.films.length > 1
+    ? activeBrand.films.map((f, i) => `<button type="button" aria-label="${f.label}"><img src="media/${f.id}.jpg" alt=""></button>`).join("")
+    : "";
+  [...thumbs.children].forEach((t, i) => t.addEventListener("click", () => showFilm(i)));
+  peek.classList.remove("on"); peekVid.pause(); hero.pause();
+  viewer.showModal();
+  showFilm(0);
+}
+document.addEventListener("click", e => {
+  const opener = e.target.closest("[data-open]");
+  if (opener) openBrand(opener.dataset.open);
+});
+document.getElementById("viewerClose").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+viewer.addEventListener("close", () => { vVideo.pause(); vVideo.removeAttribute("src"); vVideo.load(); if (!reduceMotion) hero.play().catch(() => {}); });
+
+/* Logos marquee (list twice for a seamless loop) */
+const logos = document.getElementById("logos");
+const logoHTML = LOGOS.map(([n, inv]) => `<img src="logos/${n}.jpeg" alt="${n}" class="${inv ? "inv" : ""}" loading="lazy">`).join("");
+logos.innerHTML = logoHTML + logoHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+
+/* The reel: tap for sound, one at a time */
+const phones = document.getElementById("phones");
+const SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+const SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+CLIPS.forEach(c => {
+  phones.insertAdjacentHTML("beforeend",
+    `<figure class="clip"><button type="button" aria-pressed="false" aria-label="Play ${c.title} with sound"><video muted loop playsinline preload="none" poster="media/${c.id}.jpg"><source src="media/${c.id}.mp4" type="video/mp4"></video><span class="sound">${SOUND_OFF}<span>Sound</span></span></button><figcaption><b>${c.title}</b><span>${c.sub}</span></figcaption></figure>`);
+});
+phones.addEventListener("click", e => {
+  const btn = e.target.closest(".clip button");
+  if (!btn) return;
+  const v = btn.querySelector("video");
+  const turningOn = v.muted;
+  phones.querySelectorAll(".clip button").forEach(b => {
+    b.querySelector("video").muted = true; b.setAttribute("aria-pressed", "false");
+    b.querySelector(".sound").innerHTML = SOUND_OFF + "<span>Sound</span>";
+  });
+  if (turningOn) {
+    v.muted = false; v.currentTime = 0; v.play().catch(() => {});
+    btn.setAttribute("aria-pressed", "true");
+    btn.querySelector(".sound").innerHTML = SOUND_ON + "<span>Sound on</span>";
+  }
+});
+
+/* Play videos only while on screen (saves phone data and battery) */
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".phones video").forEach(v => io.observe(v));
+  new IntersectionObserver(([en]) => { if (!viewer.open) en.isIntersecting ? hero.play().catch(() => {}) : hero.pause(); }, { threshold: 0.2 }).observe(hero);
+} else {
+  document.querySelectorAll(".phones video").forEach(v => { v.controls = true; });
+}
+
+/* Mobile dock appears after the hero, hides at the brief */
+const dock = document.getElementById("dock");
+let pastHero = false, atBrief = false;
+const sync = () => dock.classList.toggle("show", pastHero && !atBrief);
+new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; sync(); }).observe(document.querySelector(".hero"));
+new IntersectionObserver(([en]) => { atBrief = en.isIntersecting; sync(); }, { threshold: 0.1 }).observe(document.getElementById("brief"));
+
+/* Brief builder: compose an email */
+document.getElementById("briefForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const list = k => fd.getAll(k).join(", ") || "Not specified";
+  const body = [
+    "Hi Swapnil,", "",
+    "I'd like AI videos for my product.", "",
+    `What I need: ${list("need")}`,
+    `How many: ${fd.get("count") || "Not specified"}`,
+    `Where they'll run: ${list("where")}`,
+    `Product or brand: ${fd.get("product") || "Not specified"}`,
+    fd.get("notes") ? `\nNotes: ${fd.get("notes")}` : "",
+  ].join("\n");
+  const subject = `New video brief${fd.get("product") ? ": " + fd.get("product") : ""}`;
+  location.href = `mailto:swapnil@sorvexai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
