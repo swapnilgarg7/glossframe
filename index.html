@@ -48,13 +48,19 @@ h2.big{margin:0;font:800 clamp(40px,7vw,104px)/.9 var(--display);font-variation-
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:2px solid var(--ink);cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),background-color .15s,color .15s,border-color .15s}
 .btn:active{transform:scale(.97)}
 .btn-solid{background:var(--ink);color:var(--paper)}
-.btn-solid:hover{background:transparent;color:var(--ink)}
+.btn-solid:hover{background:#2E3034;border-color:#2E3034}
 .btn-line{background:transparent}
 .btn-line:hover{background:var(--ink);color:var(--paper)}
 .on-dark .btn{border-color:var(--paper)}
 .on-dark .btn-solid{background:var(--paper);color:var(--ink)}
-.on-dark .btn-solid:hover{background:transparent;color:var(--paper)}
+.on-dark .btn-solid:hover{background:var(--studio-deep);border-color:var(--studio-deep)}
 .on-dark .btn-line:hover{background:var(--paper);color:var(--ink)}
+/* The brief form is a white card inside the dark section: use the light-surface buttons there */
+.on-dark form .btn{border-color:var(--ink)}
+.on-dark form .btn-solid{background:var(--ink);color:var(--paper)}
+.on-dark form .btn-solid:hover{background:#2E3034;border-color:#2E3034}
+.on-dark form .btn-line{background:transparent;color:var(--ink)}
+.on-dark form .btn-line:hover{background:var(--ink);color:var(--paper)}
 
 /* ---------- Hero: a studio sweep ---------- */
 .top{background:radial-gradient(110% 90% at 72% 18%, #fff 0%, var(--studio) 55%, var(--studio-deep) 100%)}
@@ -174,7 +180,6 @@ legend{font:700 20px/1.2 var(--display);font-variation-settings:"wdth" 90;margin
 .field textarea{min-height:96px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgb(0 0 0 / .12)}
 .form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.form-note{margin:0;font-size:14px;color:var(--muted)}
 @media (min-width:960px){.brief-grid{grid-template-columns:5fr 7fr;gap:64px;align-items:start}.brief-intro{position:sticky;top:32px}}
 
 /* ---------- Footer ---------- */
@@ -348,7 +353,6 @@ dialog.viewer::backdrop{background:rgb(8 9 11 / .88);backdrop-filter:blur(8px);-
         <button class="btn btn-solid" type="submit">Email this brief</button>
         <a class="btn btn-line" href="https://cal.com/swapnil-sorvex/glossframe" target="_blank" rel="noopener">Book a call instead</a>
       </div>
-      <p class="form-note">Opens your email app with the brief filled in, addressed to swapnil@sorvexai.com.</p>
     </form>
   </div>
 </section>
