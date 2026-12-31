@@ -7,6 +7,9 @@
 <meta name="description" content="AI product videos and UGC for your ads, reels, TikToks and online listings. Made for Jimmy's Cocktails, WanderBuddy, Morrow Skin and more.">
 <meta name="theme-color" content="#E9EAEC">
 <link rel="canonical" href="https://glossframe.sorvexai.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/mark-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand/mark-64.png">
+<link rel="apple-touch-icon" href="/brand/mark-180.png">
 <meta property="og:url" content="https://glossframe.sorvexai.com/">
 <meta property="og:title" content="Glossframe: ads that look shot. Nothing was.">
 <meta property="og:description" content="AI product films and UGC ads, by Sorvex AI.">
@@ -26,7 +29,6 @@
   --studio-deep:#D5D7DB;
   --soft:#F3F3F4;
   --muted:#55575c;
-  --rec:#FF3326;      /* camera record light, used sparingly */
   --ease:cubic-bezier(.65,0,.35,1);
   --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --body:"Geist", ui-sans-serif, system-ui, sans-serif;
@@ -58,8 +60,7 @@ h2.big{margin:0;font:800 clamp(40px,7vw,104px)/.9 var(--display);font-variation-
 .top{background:radial-gradient(110% 90% at 72% 18%, #fff 0%, var(--studio) 55%, var(--studio-deep) 100%)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display);font-variation-settings:"wdth" 80}
-.mark-dot{width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
-.mark-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec)}
+.mark-logo{width:34px;height:34px;display:block;flex:none}
 .mark small{font:500 13px/1 var(--body);color:var(--muted);margin-left:2px}
 .nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media (max-width:520px){.mark small{display:none}}
@@ -179,7 +180,8 @@ legend{font:700 20px/1.2 var(--display);font-variation-settings:"wdth" 90;margin
 /* ---------- Footer ---------- */
 footer{background:var(--ink);color:var(--paper);padding-block:0 36px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:end;border-top:1px solid rgb(255 255 255 / .18);padding-top:48px}
-.foot-name{font:800 clamp(64px,17vw,240px)/.8 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.012em;margin:0}
+.foot-name{font:800 clamp(64px,17vw,240px)/.8 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.012em;margin:0;display:flex;align-items:center;gap:.1em}
+.foot-logo{width:.74em;height:.74em;display:block;flex:none}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
 .foot nav a{text-underline-offset:4px;opacity:.85}
 .foot small{display:block;margin-top:28px;opacity:.6;font-size:14px;width:100%}
@@ -221,7 +223,7 @@ dialog.viewer::backdrop{background:rgb(8 9 11 / .88);backdrop-filter:blur(8px);-
 
 <div class="top" id="top">
   <header class="wrap nav">
-    <a class="mark" href="#top" aria-label="Glossframe home"><span class="mark-dot" aria-hidden="true"></span>Glossframe <small>by Sorvex AI</small></a>
+    <a class="mark" href="#top" aria-label="Glossframe home"><img class="mark-logo" src="brand/mark-64.png" width="34" height="34" alt="">Glossframe <small>by Sorvex AI</small></a>
     <a class="btn btn-solid" href="#brief">Start a project</a>
   </header>
 
@@ -354,7 +356,7 @@ dialog.viewer::backdrop{background:rgb(8 9 11 / .88);backdrop-filter:blur(8px);-
 <footer>
   <div class="wrap">
     <div class="foot">
-      <p class="foot-name">Glossframe</p>
+      <p class="foot-name"><img class="foot-logo" src="brand/mark-512.jpg" width="512" height="512" alt="" loading="lazy">Glossframe</p>
       <nav aria-label="Footer">
         <a href="#work">Work</a>
         <a href="#brief">Start a project</a>
